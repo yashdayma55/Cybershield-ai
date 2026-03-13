@@ -1,0 +1,77 @@
+# CyberShield AI - AsyncAPI Specification
+# AS1 Implementation Plan: machine-readable message-driven API definition
+# AsyncAPI 2.6.0
+
+asyncapi: 2.6.0
+
+info:
+  title: CyberShield AI
+  version: 0.1.0
+  description: Agentic Security Intelligence Platform on AS1 Ecosystem
+
+servers:
+  cybershield-api:
+    url: https://api.cybershield.ai
+    protocol: https
+    description: Production API
+  as1-regional:
+    url: https://api.asi1.ai/v1
+    protocol: https
+    description: ASI:One regional LLM endpoint
+
+channels:
+  security/analysis:
+    address: security/analysis
+    description: Security analysis requests and responses
+    messages:
+      AnalysisRequest:
+        $ref: '#/components/messages/AnalysisRequest'
+      AnalysisResponse:
+        $ref: '#/components/messages/AnalysisResponse'
+
+  chat/messages:
+    address: chat/messages
+    description: Chat protocol (uAgents compatible)
+    messages:
+      ChatMessage:
+        $ref: '#/components/messages/ChatMessage'
+      ChatAcknowledgement:
+        $ref: '#/components/messages/ChatAcknowledgement'
+
+components:
+  messages:
+    AnalysisRequest:
+      payload:
+        type: object
+        properties:
+          input_path:
+            type: string
+          model:
+            type: string
+            default: asi1-mini
+    AnalysisResponse:
+      payload:
+        type: object
+        properties:
+          report_path:
+            type: string
+          status:
+            type: string
+            enum: [ok, error]
+    ChatMessage:
+      payload:
+        type: object
+        properties:
+          msg_id:
+            type: string
+            format: uuid
+          content:
+            type: array
+            items:
+              type: object
+    ChatAcknowledgement:
+      payload:
+        type: object
+        properties:
+          acknowledged_msg_id:
+            type: string

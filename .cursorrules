@@ -1,0 +1,24 @@
+# CyberShield AI - Agent Guardrails
+# Per AS1 Implementation Plan: Instruction-based constraints on agent behavior
+# Force explanation before modifying files or refactoring code
+
+## Project Context
+- This is CyberShield AI, an agentic security intelligence platform on the AS1 ecosystem
+- Uses ASI:One (Fetch.ai) for LLM, uAgents for agent framework
+- Key paths: cybershield/, app.py, docker-compose.yml, render.yaml
+
+## Before Making Changes
+1. Explain the intended change and why it is needed
+2. Do not refactor large sections without explicit user approval
+3. Preserve backward compatibility with ASI:One API and uAgents chat protocol
+4. Keep .env and secrets out of version control
+
+## Security
+- Never commit OPENAI_API_KEY, ASI_API_KEY, AGENT_SEED_PHRASE, or ILABS_AGENTVERSE_API_KEY
+- Use python-dotenv and environment variables for configuration
+
+## Testing
+- Run pipeline locally: `python -m cybershield.cli run`
+- Run API: `uvicorn cybershield.api.main:app --reload`
+- Run agent: `python app.py`
+- Docker: `docker compose up --build`

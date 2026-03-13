@@ -1,0 +1,8 @@
+Sample Security Log Entry
+=========================
+Timestamp: 2025-03-09T12:00:00Z
+Event: Suspicious login attempt
+Source IP: 192.168.1.100
+Target: admin@example.com
+Status: Failed
+Recommendation: Enable MFA and review access logs.

@@ -1,0 +1,56 @@
+# CyberShield AI - Multi-Agent Pipeline & Services
+# Pipeline: Ingestor -> Summarizer -> Prioritizer -> Formatter (runs sequentially)
+# Per AS1 Implementation Plan: shared volumes, Plan-Act separation
+
+services:
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python", "-c", "
+from cybershield.pipeline import run_pipeline
+run_pipeline()
+print('Pipeline complete.')
+"]
+    volumes:
+      - ./data:/data
+    environment:
+      - DATA_DIR=/data
+      - INPUT_DIR=/data/input
+      - OUTPUT_DIR=/data/output
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}
+      - ASI_API_KEY=${ASI_API_KEY}
+      - ASI_BASE_URL=${ASI_BASE_URL:-https://api.asi1.ai/v1}
+      - ASI_MODEL=${ASI_MODEL:-asi1-mini}
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["uvicorn", "cybershield.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+    environment:
+      - DATA_DIR=/data
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ASI_API_KEY=${ASI_API_KEY}
+      - ASI_BASE_URL=${ASI_BASE_URL:-https://api.asi1.ai/v1}
+
+  agent:
+    build:
+      context: .
+      dockerfile: Dockerfile.agent
+    command: ["python", "app.py"]
+    ports:
+      - "8001:8001"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}
+      - ASI_API_KEY=${ASI_API_KEY}
+      - ASI_BASE_URL=${ASI_BASE_URL:-https://api.asi1.ai/v1}
+      - ASI_MODEL=${ASI_MODEL:-asi1}
+      - AGENT_SEED_PHRASE=${AGENT_SEED_PHRASE:-cybershield-ai}
+      - ILABS_AGENTVERSE_API_KEY=${ILABS_AGENTVERSE_API_KEY:-}

@@ -1,0 +1,23 @@
+# CyberShield AI - Render Blueprint
+# Deploy as Background Worker (uAgent) or Web Service (API)
+
+services:
+  # uAgent for Agentverse - no HTTP endpoint, mailbox-based
+  - type: worker
+    name: cybershield-agent
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ASI_API_KEY
+        sync: false
+      - key: AGENT_SEED_PHRASE
+        sync: false
+      - key: ILABS_AGENTVERSE_API_KEY
+        sync: false
+      - key: ASI_BASE_URL
+        value: https://api.asi1.ai/v1
+      - key: ASI_MODEL
+        value: asi1
